@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Multimodal Search for Engineers"
 requires-python = ">=3.11"
 dependencies = [
-    "lancedb>=0.13",
+    "lancedb>=0.13,<0.36",  # 0.36+ rejects rows on merge_insert ("variable length vectors")
     "pyarrow==17.0.0",  # pinned: newer wheels (e.g. 25.x) trip Windows Smart App Control on this machine
     "cohere>=5.0",
     "openai>=1.0",
@@ -17,7 +17,7 @@ dependencies = [
     "pillow>=10.0",
     "fastapi>=0.110",
     "uvicorn>=0.29",
-    "tree-sitter-language-pack>=0.2",
+    "tree-sitter-language-pack>=0.2,<1.27",  # 1.27+ breaks class chunking, 2.0 removes get_parser
     "pydantic-settings>=2.0",
     "openpyxl>=3.1",
     "python-multipart>=0.0.9",
